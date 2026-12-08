@@ -6,21 +6,24 @@
     <title>Ethan Lavignon | Portfolio BUT GEII</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
         :root {
-            --dark: #080808;
-            --gray: #151515;
-            --card: #111111;
+            --bg-page: #ffffff;
+            --bg-alt: #f5f7fa;
+            --text-main: #1a202c;
+            --text-muted: #4a5568;
             --blue: #002e63;
-            --orange: #ff4500;
-            --text: #e0e0e0;
-            --muted: #b5b5b5;
-            --border: #2a2a2a;
+            --blue-hover: #00408a;
+            --accent: #c23600;
+            --border: #d8e0ea;
+            --ok: #1e7e34;
+            --warn: #9a3412;
+            --err: #b91c1c;
         }
 
         html {
@@ -30,14 +33,14 @@
         body {
             margin: 0;
             font-family: 'Montserrat', sans-serif;
-            background: var(--dark);
-            color: var(--text);
+            background: var(--bg-page);
+            color: var(--text-main);
             overflow-x: clip;
             line-height: 1.65;
         }
 
         :focus-visible {
-            outline: 3px solid var(--orange);
+            outline: 3px solid var(--accent);
             outline-offset: 3px;
         }
 
@@ -46,7 +49,7 @@
             top: 0;
             left: 0;
             height: 4px;
-            background: linear-gradient(to right, var(--blue), var(--orange));
+            background: linear-gradient(to right, var(--blue), var(--accent));
             width: 0%;
             z-index: 3000;
         }
@@ -57,8 +60,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 14px 6%;
-            background: rgba(8, 8, 8, 0.96);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
             position: fixed;
             top: 0;
             left: 0;
@@ -68,10 +71,11 @@
         }
 
         .logo {
-            font-family: 'Syncopate', sans-serif;
-            font-size: 0.78rem;
-            color: var(--orange);
-            letter-spacing: 1px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--blue);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
         }
 
         .nav-links {
@@ -84,26 +88,26 @@
         }
 
         .nav-links a {
-            color: #ffffff;
+            color: var(--text-main);
             text-decoration: none;
-            font-size: 0.68rem;
-            letter-spacing: 1px;
+            font-size: 0.72rem;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             font-weight: 700;
             padding: 6px 4px;
-            transition: color 0.25s ease;
+            transition: color 0.2s ease;
         }
 
         .nav-links a:hover,
         .nav-links a:focus-visible {
-            color: var(--orange);
+            color: var(--accent);
         }
 
         .menu-toggle {
             display: none;
-            background: transparent;
+            background: var(--blue);
             color: #ffffff;
-            border: 1px solid #555;
+            border: none;
             padding: 8px 14px;
             border-radius: 6px;
             font-family: inherit;
@@ -113,118 +117,172 @@
             cursor: pointer;
         }
 
-        /* --- SECTIONS & TYPOGRAPHIE --- */
+        /* --- SECTIONS & CONTENEUR --- */
         section {
-            padding: 100px 8% 80px;
+            padding: 88px 6% 72px;
             border-bottom: 1px solid var(--border);
         }
 
+        .bg-alt {
+            background: var(--bg-alt);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        /* --- ACCUEIL / SOMMAIRE EN 6 BOUTONS --- */
         .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
             padding-top: 120px;
-        }
-
-        .bg-gray {
-            background: var(--gray);
-        }
-
-        h1 {
-            font-family: 'Syncopate', sans-serif;
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            margin: 0 0 14px;
-            text-transform: uppercase;
-            color: #ffffff;
-        }
-
-        .hero-subtitle {
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin: 0 0 16px;
+            padding-bottom: 76px;
+            text-align: center;
+            background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
         }
 
         .hero-badge {
             display: inline-block;
-            background: rgba(0, 46, 99, 0.5);
-            border: 1px solid var(--blue);
-            color: #ffffff;
-            padding: 6px 14px;
+            background: #e6eef8;
+            color: var(--blue);
+            border: 1px solid #bfd3ec;
+            padding: 6px 16px;
             border-radius: 999px;
             font-size: 0.78rem;
-            font-weight: 600;
-            margin-bottom: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
         }
 
-        h2 {
-            color: var(--orange);
-            font-family: 'Syncopate', sans-serif;
-            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-            margin: 0 0 28px;
+        h1 {
+            font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+            font-weight: 800;
+            margin: 0 0 10px;
+            color: var(--blue);
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .summary-menu {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .summary-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            border-radius: 8px;
+            padding: 13px 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 46, 99, 0.06);
+        }
+
+        .summary-btn:hover,
+        .summary-btn:focus-visible {
+            background: var(--blue);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .summary-num {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .summary-btn:hover .summary-num,
+        .summary-btn:focus-visible .summary-num {
+            color: #ffffff;
+        }
+
+        /* --- TITRES & TYPO --- */
+        h2 {
+            color: var(--blue);
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+            font-weight: 800;
+            margin: 0 0 10px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .section-lead {
+            color: var(--text-muted);
+            max-width: 780px;
+            margin: 10px 0 28px;
         }
 
         h3 {
-            margin-top: 0;
-            color: var(--orange);
+            margin: 0 0 10px;
+            color: var(--blue);
             font-size: 1.05rem;
+            font-weight: 700;
         }
 
         h4 {
-            margin: 16px 0 8px;
-            color: #ffffff;
+            margin: 14px 0 8px;
+            color: var(--text-main);
             font-size: 0.92rem;
+            font-weight: 700;
         }
 
-        .lead {
-            max-width: 760px;
-            color: var(--text);
-            margin-bottom: 24px;
-        }
-
-        /* --- BOUTONS (contraste WCAG AA respecté) --- */
-        .btn-lire {
+        /* --- BOUTONS --- */
+        .btn-primary {
             background: var(--blue);
             color: #ffffff;
-            padding: 12px 24px;
-            border-radius: 20px;
+            padding: 11px 22px;
+            border-radius: 8px;
             text-decoration: none;
             font-family: inherit;
             font-weight: 700;
-            border: 1px solid #446699;
+            border: none;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 12px;
-            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .btn-lire:hover,
-        .btn-lire:focus-visible {
-            background: var(--orange);
-            color: #080808;
-            border-color: var(--orange);
-            transform: translateY(-2px);
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background: var(--blue-hover);
+            transform: translateY(-1px);
         }
 
-        .btn-secondary {
-            background: #2b2b2b;
-            border-color: #555;
+        .btn-outline {
+            background: #ffffff;
+            color: var(--blue);
+            border: 2px solid var(--blue);
         }
 
-        /* --- GRILLE & CARTES --- */
+        .btn-outline:hover,
+        .btn-outline:focus-visible {
+            background: var(--blue);
+            color: #ffffff;
+        }
+
+        /* --- GRILLES, CARTES & PORTRAIT --- */
         .row {
             display: flex;
-            gap: 36px;
+            gap: 32px;
             align-items: center;
             flex-wrap: wrap;
-            margin-top: 24px;
         }
 
         .row-reverse {
@@ -238,30 +296,43 @@
 
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-top: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
         }
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-            margin-top: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
         }
 
         .card {
-            background: var(--card);
-            padding: 26px;
+            background: #ffffff;
+            padding: 24px;
+            border: 1px solid var(--border);
             border-top: 4px solid var(--blue);
-            border-radius: 8px;
-            border-right: 1px solid #222;
-            border-bottom: 1px solid #222;
-            border-left: 1px solid #222;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
 
         .card-accent {
-            border-top-color: var(--orange);
+            border-top-color: var(--accent);
+        }
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #edf2f7;
+            color: var(--blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
         }
 
         .meta-tag {
@@ -269,36 +340,43 @@
             font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--muted);
-            margin-bottom: 8px;
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            margin-bottom: 6px;
         }
 
-        .img-frame img {
-            width: 100%;
-            max-width: 560px;
-            height: auto;
-            display: block;
-            border-radius: 6px;
-            border-left: 5px solid var(--orange);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-        }
-
-        .avatar-placeholder {
-            width: 100%;
-            max-width: 340px;
-            min-height: 240px;
-            background: #1c1c1c;
-            border: 2px dashed #444;
-            border-radius: 10px;
+        .avatar-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--blue);
+            background: #edf2f7;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 20px;
-            color: var(--muted);
-            font-size: 0.85rem;
-            margin: auto;
+            padding: 16px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-frame img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
         }
 
         .tag-list {
@@ -307,79 +385,189 @@
             gap: 8px;
             list-style: none;
             padding: 0;
-            margin: 14px 0 0;
+            margin: 10px 0 0;
         }
 
         .tag-list li {
-            background: #1e1e1e;
-            border: 1px solid #333;
-            color: var(--text);
-            padding: 5px 11px;
+            background: #edf2f7;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+            padding: 4px 10px;
             border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 600;
         }
 
-        /* --- MODULES INTERACTIFS (PROJETS) --- */
-        .project-block {
-            margin-top: 36px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border);
+        /* --- ORGANIGRAMME DE PARCOURS (STYLE SCHÉMATIQUE) --- */
+        .flowchart {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+            margin: 26px 0 30px;
         }
 
+        .flow-step {
+            flex: 1;
+            min-width: 190px;
+            background: #ffffff;
+            border: 2px solid var(--blue);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .flow-step.is-target {
+            border-color: var(--accent);
+            background: #fff7f4;
+        }
+
+        .flow-step strong {
+            display: block;
+            color: var(--blue);
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .flow-step.is-target strong {
+            color: var(--accent);
+        }
+
+        .flow-step span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* --- BLOC LANGUES (DRAPEAUX) --- */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .lang-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .flag-badge {
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        /* --- TABLEAU DE SYNTHÈSE COMPÉTENCES --- */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 24px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.86rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- MODULES INTERACTIFS --- */
         .embed-container {
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 24px 16px;
-            background: var(--card);
-            border-radius: 10px;
-            border: 1px solid #333;
-            margin-top: 20px;
+            padding: 20px 14px;
+            background: var(--bg-alt);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-top: 16px;
             overflow-x: auto;
         }
 
         .track-area {
             width: 600px;
-            height: 280px;
-            border: 3px solid #444;
+            height: 260px;
+            border: 3px solid var(--blue);
             position: relative;
-            background: #f0f0f0;
+            background: #ffffff;
             overflow: hidden;
             flex-shrink: 0;
         }
 
         .chrono-box {
-            background: #000000;
-            padding: 28px;
-            border-radius: 14px;
+            background: #1a202c;
+            padding: 24px 30px;
+            border-radius: 12px;
             text-align: center;
-            border: 2px solid #333;
         }
 
         .chrono-digits {
             display: flex;
-            gap: 16px;
+            gap: 14px;
             justify-content: center;
         }
 
         .chrono-digit {
-            background: #111111;
-            color: #00ff00;
-            font-size: clamp(3rem, 8vw, 4.8rem);
-            padding: 14px 22px;
-            border: 3px solid #444;
+            background: #0b0f17;
+            color: #4ade80;
+            font-size: clamp(2.6rem, 7vw, 4.2rem);
+            padding: 12px 20px;
+            border: 2px solid #334155;
             font-family: monospace;
             border-radius: 6px;
         }
 
-        /* --- FORMULAIRE & RÉSEAU --- */
+        .status-pill {
+            margin-top: 12px;
+            padding: 8px 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        /* --- FORMULAIRE & CONTACT --- */
         form {
             display: flex;
             flex-direction: column;
             gap: 14px;
-            max-width: 540px;
         }
 
         .form-group {
@@ -389,37 +577,36 @@
         }
 
         label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-main);
         }
 
         input[type="text"],
         input[type="email"],
         textarea {
             width: 100%;
-            padding: 12px 14px;
-            background: #1a1a1a;
-            border: 1px solid #444;
+            padding: 11px 14px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
             border-radius: 6px;
-            color: #ffffff;
+            color: var(--text-main);
             font-family: inherit;
             font-size: 0.92rem;
         }
 
         .rgpd-note {
             font-size: 0.76rem;
-            color: var(--muted);
-            margin: 4px 0 0;
+            color: var(--text-muted);
+            margin: 2px 0 0;
         }
 
         footer {
-            padding: 36px 6%;
-            background: #000000;
+            padding: 32px 6%;
+            background: var(--blue);
+            color: #ffffff;
             text-align: center;
-            border-top: 1px solid var(--border);
-            font-size: 0.78rem;
-            color: var(--muted);
+            font-size: 0.82rem;
         }
 
         @media (max-width: 860px) {
@@ -434,10 +621,11 @@
                 left: 0;
                 width: 100%;
                 flex-direction: column;
-                background: #0d0d0d;
-                padding: 16px 6%;
-                border-bottom: 1px solid #333;
-                gap: 10px;
+                background: #ffffff;
+                padding: 14px 6%;
+                border-bottom: 1px solid var(--border);
+                gap: 8px;
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
             }
 
             .nav-links.is-open {
@@ -445,11 +633,15 @@
             }
 
             section {
-                padding: 90px 6% 64px;
+                padding: 80px 5% 56px;
             }
 
             .col {
                 min-width: 100%;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
             }
         }
     </style>
@@ -458,7 +650,7 @@
     <div id="progress-bar" aria-hidden="true"></div>
 
     <nav aria-label="Navigation principale">
-        <div class="logo">ETHAN LAVIGNON | BUT GEII</div>
+        <div class="logo">Ethan Lavignon • BUT GEII</div>
         <button type="button" class="menu-toggle" id="menu-btn" aria-expanded="false" aria-controls="main-menu" aria-label="Ouvrir le menu">
             Menu
         </button>
@@ -473,232 +665,366 @@
     </nav>
 
     <main>
-        <!-- ACCUEIL -->
-        <section class="hero" aria-label="Présentation générale">
-            <span class="hero-badge">IUT d'Évry Val d'Essonne • BUT GEII</span>
-            <h1>Ethan Lavignon</h1>
-            <p class="hero-subtitle">Génie Électrique, Informatique Industrielle &amp; Signalisation Ferroviaire</p>
-            <p class="lead">
-                Passionné par l'électronique, l'automatisme et les systèmes ferroviaires, je transforme la théorie en réalisations concrètes sur le terrain avec un objectif clair : rejoindre <strong>SNCF Réseau</strong> en tant que Technicien Supérieur en signalisation électrique.
-            </p>
-            <div>
-                <a href="#apropos" class="btn-lire">Découvrir mon profil</a>
-                <a href="#reseau" class="btn-lire btn-secondary">Me contacter</a>
+        <!-- ACCUEIL AVEC SOMMAIRE EN 6 BOUTONS -->
+        <section class="hero" id="accueil" aria-label="Sommaire du portfolio">
+            <div class="container">
+                <span class="hero-badge">IUT d'Évry Val d'Essonne • BUT GEII</span>
+                <h1>Ethan Lavignon</h1>
+                <p class="hero-subtitle">
+                    Portfolio universitaire et professionnel — Électronique, Informatique Industrielle &amp; Signalisation Ferroviaire
+                </p>
+
+                <div class="summary-menu" role="navigation" aria-label="Accès rapide aux 6 rubriques">
+                    <a href="#apropos" class="summary-btn">
+                        <span><span class="summary-num">1.</span> À propos de moi</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#parcours" class="summary-btn">
+                        <span><span class="summary-num">2.</span> Mon parcours académique</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#experiences" class="summary-btn">
+                        <span><span class="summary-num">3.</span> Mes expériences professionnelles</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#competences" class="summary-btn">
+                        <span><span class="summary-num">4.</span> Les compétences que j'ai acquises</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#activites" class="summary-btn">
+                        <span><span class="summary-num">5.</span> Mes activités et centres d'intérêt</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#reseau" class="summary-btn">
+                        <span><span class="summary-num">6.</span> Réseau &amp; Contact</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- 1. À PROPOS DE MOI -->
-        <section id="apropos" class="bg-gray">
-            <h2>1. À propos de moi</h2>
-            <div class="row">
-                <div class="col">
-                    <h3>Identité technique &amp; projet professionnel</h3>
-                    <p>
-                        Étudiant en <strong>BUT Génie Électrique et Informatique Industrielle (GEII)</strong> à l'IUT d'Évry Val d'Essonne (site Le Pelvoux), je suis curieux, rigoureux et attaché au fonctionnement concret des installations industrielles.
-                    </p>
-                    <p>
-                        Mon objectif professionnel est d'intégrer <strong>SNCF Réseau</strong> en Île-de-France sur des missions de <strong>Technicien Supérieur en Signalisation Électrique</strong>, d'électricité basse tension ou de maintenance des installations caténaires, afin de contribuer à la sécurité et à la fiabilité des circulations ferroviaires.
-                    </p>
-                    <p>
-                        <strong>Situation actuelle :</strong> [À compléter : ex. Étudiant en 1re / 2e année de BUT GEII — Disponible pour un stage / une alternance en Île-de-France].
-                    </p>
-                </div>
-                <div class="col">
-                    <!-- Remplace ce bloc par <img src="profil.jpg" alt="Portrait professionnel d'Ethan Lavignon"> dès que tu as ta photo -->
-                    <div class="avatar-placeholder">
-                        Ajoute ici ta photo professionnelle (fichier <code>profil.jpg</code>)
+        <section id="apropos">
+            <div class="container">
+                <h2>1. À propos de moi</h2>
+                <p class="section-lead">
+                    Présentation personnelle, cap professionnel vers le secteur ferroviaire et maîtrise linguistique.
+                </p>
+
+                <div class="row">
+                    <div class="col" style="flex: 0 0 240px;">
+                        <!-- Remplace le texte ci-dessous par <img src="profil.jpg" alt="Portrait professionnel d'Ethan Lavignon"> -->
+                        <div class="avatar-circle">
+                            <span>Ajoute ta photo ici<br><code>profil.jpg</code></span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card card-accent">
+                            <h3>Identité technique &amp; objectif SNCF Réseau</h3>
+                            <p>
+                                Étudiant en <strong>BUT Génie Électrique et Informatique Industrielle (GEII)</strong> à l'IUT d'Évry Val d'Essonne (site Le Pelvoux), je suis passionné par l'électronique, l'automatisme et la compréhension des systèmes complexes.
+                            </p>
+                            <p>
+                                Mon objectif professionnel est de rejoindre <strong>SNCF Réseau</strong> en Île-de-France comme <strong>Technicien Supérieur en Signalisation Électrique</strong> (ou en maintenance caténaire / électricité basse tension), afin de contribuer à la sûreté et à la disponibilité des circulations ferroviaires.
+                            </p>
+                            <p style="margin-bottom: 0;">
+                                <strong>Disponibilité :</strong> [À préciser : ex. Étudiant en BUT 1/2/3 — Recherche de stage ou d'alternance en Île-de-France].
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row row-reverse" style="margin-top: 44px;">
-                <div class="col img-frame">
-                    <img src="sncf.png" alt="Illustration du métier de technicien en signalisation électrique ferroviaire SNCF">
-                </div>
-                <div class="col img-frame">
-                    <img src="images.png" alt="Présentation du département Génie Électrique et Informatique Industrielle">
+                <!-- BLOC LANGUES (STYLE VISUEL AVEC DRAPEAUX) -->
+                <h3 style="margin-top: 34px;">Langues</h3>
+                <div class="lang-grid">
+                    <div class="lang-card">
+                        <span class="flag-badge" aria-hidden="true">🇫🇷</span>
+                        <div>
+                            <strong>Français</strong><br>
+                            <span style="font-size: 0.84rem; color: var(--text-muted);">Langue maternelle (C2)</span>
+                        </div>
+                    </div>
+                    <div class="lang-card">
+                        <span class="flag-badge" aria-hidden="true">🇬🇧</span>
+                        <div>
+                            <strong>Anglais</strong><br>
+                            <span style="font-size: 0.84rem; color: var(--text-muted);">Niveau [B1 / B2] — Anglais technique GEII</span>
+                        </div>
+                    </div>
+                    <div class="lang-card">
+                        <span class="flag-badge" aria-hidden="true">🇪🇸</span>
+                        <div>
+                            <strong>[LV2 à adapter]</strong><br>
+                            <span style="font-size: 0.84rem; color: var(--text-muted);">Niveau scolaire [A2 / B1]</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- 2. MON PARCOURS ACADÉMIQUE -->
-        <section id="parcours">
-            <h2>2. Mon parcours académique</h2>
-            <p class="lead">
-                Une progression construite des sciences fondamentales vers l'ingénierie électrique, les systèmes embarqués et l'automatisme industriel.
-            </p>
-            <div class="grid-2">
-                <article class="card card-accent">
-                    <span class="meta-tag">Formation actuelle • Bac+3 (Grade Licence)</span>
-                    <h3>BUT GEII — IUT d'Évry Val d'Essonne</h3>
-                    <p>
-                        Apprentissage par compétences articulant cours, travaux pratiques et Situations d'Apprentissage et d'Évaluation (SAÉ) en électronique, électrotechnique, automatique et informatique industrielle.
-                    </p>
-                    <p>
-                        <strong>Parcours visé / suivi :</strong> [À compléter : AII (Automatisme et Informatique Industrielle) / EME (Électricité et Maîtrise de l'Énergie) / EII-ESE].
-                    </p>
-                </article>
+        <section id="parcours" class="bg-alt">
+            <div class="container">
+                <h2>2. Mon parcours académique</h2>
+                <p class="section-lead">
+                    Une progression cohérente des sciences fondamentales vers les compétences d'ingénierie électrique et industrielle.
+                </p>
 
-                <article class="card">
-                    <span class="meta-tag">Lycée • Diplôme obtenu</span>
-                    <h3>Baccalauréat Général</h3>
-                    <p>
-                        Spécialités <strong>Mathématiques</strong> et <strong>Physique-Chimie</strong>, complétées par l'option <strong>Numérique et Sciences Informatiques (NSI)</strong>.
-                    </p>
-                    <p>
-                        Acquisition des bases en modélisation mathématique, lois de l'électricité, physique appliquée et algorithmique (Python).
-                    </p>
-                </article>
+                <!-- ORGANIGRAMME VISUEL -->
+                <div class="flowchart" aria-label="Schéma de progression académique et professionnelle">
+                    <div class="flow-step">
+                        <strong>Baccalauréat Général</strong>
+                        <span>Maths • Physique-Chimie • Option NSI</span>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-step">
+                        <strong>BUT GEII (IUT d'Évry)</strong>
+                        <span>Électronique • Automatisme • Énergie • SAÉ</span>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-step">
+                        <strong>Immersions SNCF Réseau</strong>
+                        <span>Melun • Villeneuve-le-Roi • Infrapole PSE</span>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-step is-target">
+                        <strong>Objectif Technicien Supérieur</strong>
+                        <span>Signalisation Électrique Ferroviaire</span>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <article class="card card-accent">
+                        <div class="card-icon">GEII</div>
+                        <span class="meta-tag">En cours • Bac+3 (Grade Licence)</span>
+                        <h3>BUT GEII — IUT d'Évry Val d'Essonne</h3>
+                        <ul>
+                            <li><strong>Tronc commun :</strong> génie électrique (électronique, électrotechnique, énergie) et informatique industrielle (programmation C, réseaux, automatismes).</li>
+                            <li><strong>Pédagogie par compétences :</strong> validation de SAÉ (Situations d'Apprentissage et d'Évaluation) et démarche réflexive en portfolio.</li>
+                            <li><strong>Parcours visé :</strong> [À compléter : AII / EME / EII-ESE].</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">BAC</div>
+                        <span class="meta-tag">Lycée • Diplôme obtenu</span>
+                        <h3>Baccalauréat Général</h3>
+                        <ul>
+                            <li><strong>Spécialités :</strong> Mathématiques et Physique-Chimie.</li>
+                            <li><strong>Option :</strong> Numérique et Sciences Informatiques (NSI).</li>
+                            <li><strong>Acquis clés :</strong> modélisation mathématique, lois des circuits électriques et bases de programmation Python.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="row" style="margin-top: 26px;">
+                    <div class="col img-frame">
+                        <img src="images.png" alt="Formation Génie Électrique et Informatique Industrielle à l'IUT d'Évry">
+                    </div>
+                    <div class="col img-frame">
+                        <img src="sncf.png" alt="Orientation vers les métiers techniques de la signalisation SNCF">
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- 3. MES EXPÉRIENCES PROFESSIONNELLES -->
-        <section id="experiences" class="bg-gray">
-            <h2>3. Mes expériences professionnelles</h2>
-            <div class="row">
-                <div class="col img-frame">
-                    <!-- Pense à renommer réseau.png en reseau.png (sans accent) dans ton dossier GitHub -->
-                    <img src="reseau.png" alt="Intervention technique sur les installations de SNCF Réseau">
+        <section id="experiences">
+            <div class="container">
+                <h2>3. Mes expériences professionnelles</h2>
+                <p class="section-lead">
+                    Trois immersions chez SNCF Réseau qui m'ont familiarisé avec l'environnement ferroviaire, les contraintes du terrain et la culture sécurité.
+                </p>
+
+                <div class="row" style="margin-bottom: 24px;">
+                    <div class="col img-frame">
+                        <!-- Renomme ton fichier réseau.png en reseau.png (sans accent) dans GitHub -->
+                        <img src="reseau.png" alt="Environnement technique et installations ferroviaires de SNCF Réseau">
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <h3>Ce que j'ai retenu du terrain ferroviaire</h3>
+                            <ul>
+                                <li>Respect strict des procédures de consignation et des règles de sécurité.</li>
+                                <li>Travail coordonné en brigade technique et avec les prestataires externes.</li>
+                                <li>Exigence de fiabilité et de traçabilité des opérations de maintenance.</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-                <div class="col">
-                    <p class="lead">
-                        Trois immersions successives chez <strong>SNCF Réseau</strong> m'ont permis de découvrir la réalité du terrain ferroviaire, l'organisation en brigade et l'exigence absolue des procédures de sécurité.
-                    </p>
+
+                <div class="grid-3">
+                    <article class="card card-accent">
+                        <div class="card-icon">01</div>
+                        <span class="meta-tag">Infrapole Paris Sud-Est • [Année]</span>
+                        <h3>Stage Caténairiste</h3>
+                        <ul>
+                            <li>Découverte des installations d'alimentation électrique de traction.</li>
+                            <li>Observation de la préparation d'intervention et du contrôle de conformité.</li>
+                            <li>Intégration au sein d'une brigade de maintenance ferroviaire.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">02</div>
+                        <span class="meta-tag">Villeneuve-le-Roi • Seconde [Année]</span>
+                        <h3>Stage Travaux SNCF Réseau</h3>
+                        <ul>
+                            <li>Immersion sur chantiers de travaux d'infrastructure ferroviaire.</li>
+                            <li>Compréhension de la logistique et de la coordination entre équipes.</li>
+                            <li>Sensibilisation aux interventions en milieu contraint.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">03</div>
+                        <span class="meta-tag">Melun • Classe de 3e [Année]</span>
+                        <h3>Stage d'observation SNCF Réseau</h3>
+                        <ul>
+                            <li>Première découverte des métiers de l'infrastructure ferroviaire.</li>
+                            <li>Déclic d'orientation vers le génie électrique et la signalisation.</li>
+                        </ul>
+                    </article>
                 </div>
-            </div>
-
-            <div class="grid-3">
-                <article class="card card-accent">
-                    <span class="meta-tag">Stage • Infrapole Paris Sud-Est [Année à préciser]</span>
-                    <h3>Caténairiste — Maintenance traction</h3>
-                    <p>
-                        Immersion au sein des équipes caténaires de l'Infrapole Paris Sud-Est : découverte des installations d'alimentation électrique des trains, du travail en brigade et du respect strict des règles de sécurité ferroviaire.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <span class="meta-tag">Stage de Seconde • Villeneuve-le-Roi [Année à préciser]</span>
-                    <h3>Travaux ferroviaires — SNCF Réseau</h3>
-                    <p>
-                        Observation des chantiers de renouvellement et de maintenance d'infrastructure : coordination d'équipe, préparation matérielle et compréhension des contraintes d'exploitation sur le réseau.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <span class="meta-tag">Stage de 3e • Melun [Année à préciser]</span>
-                    <h3>Découverte métier — SNCF Réseau</h3>
-                    <p>
-                        Première immersion dans l'environnement technique ferroviaire à Melun, à l'origine de mon projet d'orientation vers les métiers de l'énergie et de la signalisation électrique.
-                    </p>
-                </article>
             </div>
         </section>
 
-        <!-- 4. LES COMPÉTENCES QUE J'AI ACQUISES (+ SAÉ & PROJETS) -->
-        <section id="competences">
-            <h2>4. Les compétences que j'ai acquises</h2>
-            <p class="lead">
-                Structuration selon le référentiel national du BUT GEII et les attentes techniques des métiers de l'énergie et de la signalisation.
-            </p>
+        <!-- 4. LES COMPÉTENCES QUE J'AI ACQUISES -->
+        <section id="competences" class="bg-alt">
+            <div class="container">
+                <h2>4. Les compétences que j'ai acquises</h2>
+                <p class="section-lead">
+                    Mise en correspondance des 4 compétences du BUT GEII avec mes traces pratiques (SAÉ, projets techniques) et les exigences des métiers SNCF Réseau.
+                </p>
 
-            <div class="grid-2">
-                <article class="card card-accent">
-                    <h3>Compétences métier BUT GEII</h3>
-                    <ul>
-                        <li><strong>Concevoir :</strong> analyse fonctionnelle, lecture et réalisation de schémas électriques, choix de capteurs et d'actionneurs.</li>
-                        <li><strong>Vérifier :</strong> tests sur banc, mesures à l'oscilloscope et au multimètre, débogage matériel et logiciel.</li>
-                        <li><strong>Maintenir :</strong> diagnostic de pannes, contrôle de câblage basse tension et traçabilité des essais.</li>
-                        <li><strong>Installer / Intégrer :</strong> câblage sur platine/châssis et programmation embarquée.</li>
-                    </ul>
-                </article>
-
-                <article class="card">
-                    <h3>Outils techniques, savoir-être &amp; aptitudes</h3>
-                    <h4>Hard Skills</h4>
-                    <ul class="tag-list">
-                        <li>Schémas électriques</li>
-                        <li>Câblage BT</li>
-                        <li>Oscilloscope &amp; Multimètre</li>
-                        <li>Langage C</li>
-                        <li>Python</li>
-                        <li>Arduino</li>
-                        <li>Pack Office</li>
-                    </ul>
-                    <h4>Soft Skills &amp; Sécurité</h4>
-                    <ul class="tag-list">
-                        <li>Rigueur procédurale</li>
-                        <li>Culture sécurité ferroviaire</li>
-                        <li>Travail en brigade</li>
-                        <li>Anglais technique</li>
-                        <li>[Habilitations B1V/BR/BC si obtenues]</li>
-                        <li>[Permis B si obtenu]</li>
-                    </ul>
-                </article>
-            </div>
-
-            <!-- SAÉ & PROJETS TECHNIQUES -->
-            <div class="project-block">
-                <h3>Preuves techniques : SAÉ et projets réalisés</h3>
-
-                <div class="row" style="margin-bottom: 36px;">
-                    <div class="col img-frame">
-                        <img src="robotsumo.jpg" alt="Prototype du Robot Sumo réalisé en projet GEII">
-                    </div>
-                    <div class="col">
-                        <span class="meta-tag">SAÉ / Projet 1 • Compétences : Concevoir &amp; Intégrer</span>
-                        <h4>Robot Sumo autonome</h4>
-                        <p>
-                            Conception et assemblage d'un robot mobile capable de détecter un adversaire et de le pousser hors d'un ring. Travail sur l'acquisition de capteurs de distance, le pilotage de puissance des moteurs et la stratégie d'évitement des bordures.
-                        </p>
-                        <p><strong>Ma contribution &amp; bilan :</strong> [À préciser : câblage, programmation C, réglages des seuils de détection].</p>
-                    </div>
+                <!-- TABLEAU DE SYNTHÈSE APC -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Compétence BUT GEII</th>
+                                <th>Savoir-faire mobilisés</th>
+                                <th>Preuves (SAÉ &amp; Projets)</th>
+                                <th>Lien métier SNCF Réseau</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Concevoir</strong></td>
+                                <td>Analyse fonctionnelle, schémas électriques, choix de capteurs et actionneurs</td>
+                                <td>Robot Sumo, Arduino Lab, schéma du chronomètre</td>
+                                <td>Chargé d'études signalisation (plans techniques, schématique)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vérifier</strong></td>
+                                <td>Protocoles d'essais, oscilloscope, multimètre, débogage logiciel</td>
+                                <td>Tests de seuils du suiveur de ligne, validation temporelle chrono</td>
+                                <td>Technicien d'essais signalisation (cahiers d'essai, conformité)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maintenir</strong></td>
+                                <td>Diagnostic de pannes de câblage BT, recherche de dérangements</td>
+                                <td>Dépannage de maquettes Arduino, suivi vu à l'Infrapole</td>
+                                <td>Technicien supérieur signalisation / électricité BT / caténaire</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Installer / Intégrer</strong></td>
+                                <td>Câblage châssis, étage de puissance, programmation C / Python</td>
+                                <td>Assemblage complet Robot Sumo et cartes de commande</td>
+                                <td>Mise en œuvre d'installations neuves et raccordements</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <div class="row row-reverse" style="margin-bottom: 36px;">
-                    <div class="col img-frame">
-                        <img src="arduino.png" alt="Montage et programmation sur carte Arduino">
-                    </div>
-                    <div class="col">
-                        <span class="meta-tag">Projet 2 • Compétences : Vérifier &amp; Maintenir</span>
-                        <h4>Arduino Lab — Prototypage électronique</h4>
-                        <p>
-                            Mise en œuvre de montages électroniques autour de microcontrôleurs Arduino : lecture de schémas, câblage de composants sur platine d'essai, mesure des signaux et programmation en langage C pour interfacer capteurs et actionneurs.
-                        </p>
-                        <p><strong>Difficulté résolue :</strong> [À préciser : exemple d'erreur de câblage ou de rebond matériel diagnostiquée au multimètre/oscilloscope].</p>
-                    </div>
+                <!-- HARD & SOFT SKILLS -->
+                <div class="grid-2" style="margin-top: 28px;">
+                    <article class="card">
+                        <h3>Hard Skills (Technique &amp; Logiciels)</h3>
+                        <ul class="tag-list">
+                            <li>Schémas électriques</li>
+                            <li>Câblage Basse Tension</li>
+                            <li>Oscilloscope</li>
+                            <li>Multimètre</li>
+                            <li>Langage C</li>
+                            <li>Python</li>
+                            <li>Arduino</li>
+                            <li>Pack Office</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Soft Skills &amp; Aptitudes Sécurité</h3>
+                        <ul class="tag-list">
+                            <li>Rigueur procédurale</li>
+                            <li>Culture sécurité ferroviaire</li>
+                            <li>Travail en brigade</li>
+                            <li>Autonomie</li>
+                            <li>Anglais technique</li>
+                            <li>[Habilitations B1V / BR / BC si validées]</li>
+                            <li>[Permis B si obtenu]</li>
+                        </ul>
+                    </article>
                 </div>
 
-                <!-- Simulateur Suiveur de ligne corrigé -->
-                <article class="card" style="margin-bottom: 28px;">
+                <!-- PREUVES VISUELLES & DÉMONSTRATEURS -->
+                <h3 style="margin-top: 36px;">Preuves et réalisations (SAÉ &amp; Projets)</h3>
+                <div class="grid-2">
+                    <article class="card card-accent">
+                        <span class="meta-tag">SAÉ / Projet 1 • Concevoir &amp; Intégrer</span>
+                        <h3>Robot Sumo autonome</h3>
+                        <div class="img-frame" style="margin: 12px 0;">
+                            <img src="robotsumo.jpg" alt="Prototype du Robot Sumo réalisé en BUT GEII">
+                        </div>
+                        <p>
+                            Conception d'un robot mobile capable de détecter et d'éjecter un adversaire hors d'un ring : gestion des capteurs de distance, pilotage des moteurs et évitement de bordure.
+                        </p>
+                        <p style="margin-bottom: 0;"><strong>Rôle &amp; bilan réflexif :</strong> [À compléter : câblage, code C, difficulté technique résolue].</p>
+                    </article>
+
+                    <article class="card card-accent">
+                        <span class="meta-tag">Projet 2 • Vérifier &amp; Maintenir</span>
+                        <h3>Arduino Lab — Prototypage</h3>
+                        <div class="img-frame" style="margin: 12px 0;">
+                            <img src="arduino.png" alt="Montage électronique et programmation sur carte Arduino">
+                        </div>
+                        <p>
+                            Lecture de schémas, câblage de composants sur platine d'essai, vérification des signaux au multimètre/oscilloscope et programmation en langage C.
+                        </p>
+                        <p style="margin-bottom: 0;"><strong>Rôle &amp; bilan réflexif :</strong> [À compléter : erreur de câblage diagnostiquée ou amélioration apportée].</p>
+                    </article>
+                </div>
+
+                <!-- DÉMONSTRATEUR SUIVEUR DE LIGNE CORRIGÉ -->
+                <article class="card" style="margin-top: 24px;">
                     <span class="meta-tag">Projet 3 • Démonstrateur interactif • Compétence : Vérifier</span>
-                    <h4>Logique de détection — Robot suiveur de ligne</h4>
+                    <h3>Simulation logique — Robot suiveur de ligne</h3>
                     <p>
-                        Simulation de la logique de correction à deux capteurs : déplacez le robot pour observer la détection géométrique réelle des capteurs (largeur <code>20 px</code>) par rapport à la piste centrale (<code>[275 px, 325 px]</code>).
+                        Testez le comportement des deux capteurs (largeur réelle <code>20 px</code>) par rapport à la piste centrale (<code>[275 px, 325 px]</code>) pour vérifier les corrections de trajectoire.
                     </p>
                     <div class="embed-container">
                         <div class="track-area" id="track">
-                            <div id="line" style="width: 50px; height: 100%; background: #000000; position: absolute; left: 275px;"></div>
-                            <div id="robot" style="width: 120px; height: 80px; background: #0055ff; position: absolute; top: 185px; left: 240px; border-radius: 8px; transition: left 0.25s ease;">
-                                <div id="s-left" style="width: 20px; height: 20px; background: red; position: absolute; top: -10px; left: 5px; border-radius: 50%; border: 2px solid white;"></div>
-                                <div id="s-right" style="width: 20px; height: 20px; background: red; position: absolute; top: -10px; right: 5px; border-radius: 50%; border: 2px solid white;"></div>
+                            <div id="line" style="width: 50px; height: 100%; background: #1a202c; position: absolute; left: 275px;"></div>
+                            <div id="robot" style="width: 120px; height: 80px; background: #002e63; position: absolute; top: 165px; left: 240px; border-radius: 8px; transition: left 0.25s ease;">
+                                <div id="s-left" style="width: 20px; height: 20px; background: #c23600; position: absolute; top: -10px; left: 5px; border-radius: 50%; border: 2px solid #ffffff;"></div>
+                                <div id="s-right" style="width: 20px; height: 20px; background: #c23600; position: absolute; top: -10px; right: 5px; border-radius: 50%; border: 2px solid #ffffff;"></div>
                             </div>
                         </div>
-                        <div style="text-align: center; margin-top: 16px;">
-                            <button type="button" class="btn-lire" onclick="moveRobot('left')">Gauche</button>
-                            <button type="button" class="btn-lire" onclick="moveRobot('right')">Droite</button>
-                            <div id="status-robot" aria-live="polite" style="color: #27ae60; margin-top: 12px; font-weight: 700;">
-                                Trajectoire centrée : capteurs de part et d'autre de la piste
-                            </div>
+                        <div style="margin-top: 14px; display: flex; gap: 10px;">
+                            <button type="button" class="btn-primary" onclick="moveRobot('left')">Gauche</button>
+                            <button type="button" class="btn-primary" onclick="moveRobot('right')">Droite</button>
+                        </div>
+                        <div id="status-robot" class="status-pill" aria-live="polite" style="color: #1e7e34;">
+                            Trajectoire centrée : capteurs de part et d'autre de la piste
                         </div>
                     </div>
                 </article>
 
-                <!-- Chronomètre corrigé -->
-                <article class="card">
+                <!-- DÉMONSTRATEUR CHRONOMÈTRE CORRIGÉ -->
+                <article class="card" style="margin-top: 24px;">
                     <span class="meta-tag">Projet 4 • Démonstrateur interactif • Compétence : Concevoir &amp; Vérifier</span>
-                    <h4>Chronomètre numérique (cycle réel 00–59 s)</h4>
+                    <h3>Chronomètre numérique (cadence 1000 ms, cycle 00–59 s)</h3>
                     <p>
-                        Développement d'un compteur temporel gérant le démarrage, la mise en pause et la remise à zéro avec cadence réelle d'une seconde (<code>1000 ms</code>) et rebouclage modulo 60.
+                        Compteur logique gérant le démarrage, la mise en pause et la remise à zéro sur un cycle réel de 60 secondes.
                     </p>
                     <div class="embed-container">
                         <div class="chrono-box" id="chrono-container">
@@ -706,9 +1032,9 @@
                                 <div id="digit-tens" class="chrono-digit">0</div>
                                 <div id="digit-units" class="chrono-digit">0</div>
                             </div>
-                            <div style="margin-top: 18px;">
-                                <button type="button" class="btn-lire" id="btn-stop-chrono" onclick="toggleChrono()">Lancer</button>
-                                <button type="button" class="btn-lire btn-secondary" onclick="resetChrono()">Reset</button>
+                            <div style="margin-top: 16px; display: flex; gap: 10px; justify-content: center;">
+                                <button type="button" class="btn-primary" id="btn-stop-chrono" onclick="toggleChrono()">Lancer</button>
+                                <button type="button" class="btn-primary btn-outline" onclick="resetChrono()">Reset</button>
                             </div>
                         </div>
                     </div>
@@ -717,87 +1043,99 @@
         </section>
 
         <!-- 5. MES ACTIVITÉS ET CENTRES D'INTÉRÊT -->
-        <section id="activites" class="bg-gray">
-            <h2>5. Mes activités et centres d'intérêt</h2>
-            <p class="lead">
-                Des pratiques personnelles qui nourrissent ma rigueur technique, ma régularité et mon esprit d'équipe au quotidien.
-            </p>
-            <div class="grid-3">
-                <article class="card">
-                    <h3>Musique &amp; précision rythmique</h3>
-                    <p>
-                        [À personnaliser selon ta pratique réelle : instrument pratiqué, travail au métronome, écoute et coordination en groupe.]
-                    </p>
-                </article>
-                <article class="card">
-                    <h3>Électronique &amp; veille ferroviaire</h3>
-                    <p>
-                        [À personnaliser : montages Arduino personnels, intérêt pour les systèmes de signalisation, l'automatisme et l'évolution du réseau ferré.]
-                    </p>
-                </article>
-                <article class="card">
-                    <h3>Sport / Vie associative</h3>
-                    <p>
-                        [À personnaliser : activité sportive ou engagement collectif, endurance, gestion du stress et travail d'équipe.]
-                    </p>
-                </article>
+        <section id="activites">
+            <div class="container">
+                <h2>5. Mes activités et centres d'intérêt</h2>
+                <p class="section-lead">
+                    Des engagements personnels qui renforcent la régularité, le sens du rythme et le travail en collectif.
+                </p>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div class="card-icon">♪</div>
+                        <h3>Pratique musicale</h3>
+                        <p>
+                            [À personnaliser : instrument pratiqué, régularité d'entraînement au métronome, précision et écoute en groupe.]
+                        </p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Électronique &amp; ferroviaire</h3>
+                        <p>
+                            [À personnaliser : bidouille Arduino, suivi des innovations ferroviaires (signalisation, ERTMS, maintenance).]
+                        </p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon">★</div>
+                        <h3>Sport / Vie associative</h3>
+                        <p>
+                            [À personnaliser : sport pratiqué ou engagement collectif, endurance, esprit d'équipe et gestion de l'effort.]
+                        </p>
+                    </article>
+                </div>
             </div>
         </section>
 
         <!-- 6. RÉSEAU & CONTACT -->
-        <section id="reseau">
-            <h2>6. Réseau &amp; Contact</h2>
-            <div class="row" style="align-items: flex-start;">
-                <div class="col">
-                    <h3>Liens professionnels</h3>
-                    <p>
-                        Retrouvez mon parcours détaillé, le code de mes projets et mon CV à jour, ou échangeons directement via le formulaire ci-contre.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
-                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-lire">LinkedIn (à lier)</a>
-                        <a href="https://github.com/ethanlav" target="_blank" rel="noopener noreferrer" class="btn-lire btn-secondary">GitHub</a>
-                        <a href="cv-ethan-lavignon.pdf" class="btn-lire btn-secondary" download>Télécharger mon CV (PDF)</a>
-                    </div>
-                </div>
+        <section id="reseau" class="bg-alt">
+            <div class="container">
+                <h2>6. Réseau &amp; Contact</h2>
+                <p class="section-lead">
+                    Retrouvez mes profils professionnels, téléchargez mon CV ou envoyez-moi un message directement via ce formulaire.
+                </p>
 
-                <div class="col">
-                    <h3>Envoyer un message</h3>
-                    <!-- Crée une clé gratuite sur https://web3forms.com/ et remplace VOTRE_CLE_WEB3FORMS -->
-                    <form action="https://api.web3forms.com/submit" method="POST">
-                        <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
-                        <input type="hidden" name="subject" value="Nouveau message depuis le Portfolio GEII">
-                        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" aria-hidden="true">
-
-                        <div class="form-group">
-                            <label for="contact-name">Nom ou entreprise *</label>
-                            <input id="contact-name" type="text" name="name" required autocomplete="name">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="contact-email">Adresse email *</label>
-                            <input id="contact-email" type="email" name="email" required autocomplete="email">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="contact-msg">Message *</label>
-                            <textarea id="contact-msg" name="message" rows="4" required></textarea>
-                        </div>
-
-                        <p class="rgpd-note">
-                            Les données saisies (nom, email, message) sont utilisées uniquement par Ethan Lavignon pour répondre à votre prise de contact (intérêt légitime, art. 6.1.f RGPD) et conservées au maximum 3 ans après le dernier échange. Vous disposez d'un droit d'accès, d'opposition et d'effacement sur simple demande.
+                <div class="grid-2">
+                    <article class="card">
+                        <h3>Mon réseau professionnel</h3>
+                        <p>
+                            Connectons-nous pour échanger sur une opportunité de stage, d'alternance ou sur les métiers de la signalisation ferroviaire.
                         </p>
-
-                        <div>
-                            <button type="submit" class="btn-lire">Envoyer le message</button>
+                        <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 16px;">
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">Profil LinkedIn (à lier)</a>
+                            <a href="https://github.com/ethanlav" target="_blank" rel="noopener noreferrer" class="btn-primary btn-outline">Dépôt GitHub</a>
+                            <a href="cv-ethan-lavignon.pdf" class="btn-primary btn-outline" download>Télécharger mon CV (PDF)</a>
                         </div>
-                    </form>
+                    </article>
+
+                    <article class="card card-accent">
+                        <h3>Formulaire de contact</h3>
+                        <!-- Crée une clé gratuite sur https://web3forms.com/ et remplace VOTRE_CLE_WEB3FORMS -->
+                        <form action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+                            <input type="hidden" name="subject" value="Message depuis le Portfolio BUT GEII">
+                            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" aria-hidden="true">
+
+                            <div class="form-group">
+                                <label for="contact-name">Nom ou entreprise *</label>
+                                <input id="contact-name" type="text" name="name" required autocomplete="name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">Adresse email *</label>
+                                <input id="contact-email" type="email" name="email" required autocomplete="email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-msg">Message *</label>
+                                <textarea id="contact-msg" name="message" rows="4" required></textarea>
+                            </div>
+
+                            <p class="rgpd-note">
+                                Les données saisies (nom, email, message) sont utilisées uniquement par Ethan Lavignon pour répondre à votre prise de contact (intérêt légitime, art. 6.1.f RGPD) et conservées au maximum 3 ans après le dernier échange. Vous disposez d'un droit d'accès, d'opposition et d'effacement sur simple demande.
+                            </p>
+
+                            <div>
+                                <button type="submit" class="btn-primary">Envoyer le message</button>
+                            </div>
+                        </form>
+                    </article>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Ethan Lavignon • Portfolio BUT GEII — IUT d'Évry Val d'Essonne • 2026</p>
+        Ethan Lavignon • Portfolio BUT GEII — IUT d'Évry Val d'Essonne • 2026
     </footer>
 
     <script>
@@ -856,16 +1194,16 @@
 
             if (sLeftOverlap && !sRightOverlap) {
                 status.textContent = 'Capteur gauche sur ligne : correction moteur gauche requise';
-                status.style.color = '#ff9900';
+                status.style.color = '#9a3412';
             } else if (sRightOverlap && !sLeftOverlap) {
                 status.textContent = 'Capteur droit sur ligne : correction moteur droit requise';
-                status.style.color = '#ff9900';
+                status.style.color = '#9a3412';
             } else if (!sLeftOverlap && !sRightOverlap && robotLeft >= 210 && robotLeft <= 270) {
                 status.textContent = "Trajectoire centrée : capteurs de part et d'autre de la piste";
-                status.style.color = '#27ae60';
+                status.style.color = '#1e7e34';
             } else {
                 status.textContent = 'Perte de piste : recherche de ligne';
-                status.style.color = '#ff4d4d';
+                status.style.color = '#b91c1c';
             }
         }
 
