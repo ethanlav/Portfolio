@@ -1,260 +1,142 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ethan Lavignon | Portfolio BUT GEII</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --dark: #080808; --gray: #151515; --blue: #002e63; --orange: #ff4500; --text: #e0e0e0; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--text); scroll-behavior: smooth; overflow-x: hidden; }
-        #progress-bar { position: fixed; top: 0; left: 0; height: 5px; background: linear-gradient(to right, var(--blue), var(--orange)); width: 0%; z-index: 3000; }
-        
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; z-index: 2000; border-bottom: 1px solid #222; }
-        .logo { font-family: 'Syncopate', sans-serif; font-size: 0.8rem; color: var(--orange); }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-        .nav-links a { color: white; text-decoration: none; font-size: 0.55rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; padding: 4px; transition: 0.3s; }
-        .nav-links a:hover { color: var(--orange); }
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+    --dark: #080808; --gray: #151515; --blue: #002e63;
+    --orange: #ff4500; --text: #e0e0e0;
+}
+body {
+    margin: 0; font-family: 'Montserrat', sans-serif;
+    background: var(--dark); color: var(--text);
+    scroll-behavior: smooth; overflow-x: clip; line-height: 1.6;
+}
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-        section { min-height: 100vh; padding: 100px 10%; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #222; }
-        .bg-gray { background: var(--gray); }
-        
-        h1 { font-family: 'Syncopate', sans-serif; font-size: clamp(1.5rem, 5vw, 2.5rem); margin: 0; text-transform: uppercase; }
-        h2 { color: var(--orange); font-family: 'Syncopate'; font-size: 1.1rem; margin-bottom: 20px; }
-        
-        .btn-lire { background: var(--blue); color: white; padding: 12px 25px; border-radius: 20px; text-decoration: none; font-weight: 700; border: 1px solid #444; display: inline-flex; align-items: center; margin-top: 20px; transition: 0.3s; font-size: 0.8rem; cursor: pointer; }
-        .btn-lire:hover { background: var(--orange); transform: scale(1.05); }
+.btn-lire {
+    background: var(--blue); color: #ffffff; padding: 12px 25px;
+    border-radius: 20px; text-decoration: none; font-weight: 700;
+    border: 1px solid #444; display: inline-flex; align-items: center;
+    margin-top: 20px; transition: 0.25s ease; font-size: 0.85rem; cursor: pointer;
+}
+/* Texte noir #080808 sur #ff4500 => ratio 5,82:1 (conforme WCAG AA) */
+.btn-lire:hover, .btn-lire:focus-visible {
+    background: var(--orange); color: #080808; border-color: var(--orange);
+    transform: scale(1.03);
+}
 
-        .row { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
-        .col { flex: 1; min-width: 300px; }
-        .img-frame img { width: 100%; border-radius: 5px; border-left: 5px solid var(--orange); box-shadow: 10px 10px 30px rgba(0,0,0,0.5); }
-        
-        .card { background: #111; padding: 30px; border-top: 4px solid var(--blue); border-radius: 5px; margin-top: 20px; }
-        .card h3 { margin-top: 0; color: var(--orange); font-size: 1rem; }
+.menu-toggle {
+    display: none; background: transparent; color: #ffffff;
+    border: 1px solid #444; padding: 8px 12px; border-radius: 6px; cursor: pointer;
+}
+@media (max-width: 820px) {
+    .menu-toggle { display: inline-block; }
+    .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%;
+        flex-direction: column; background: #0d0d0d; padding: 16px 5%;
+        border-bottom: 1px solid #333;
+    }
+    .nav-links.is-open { display: flex; }
+    .col { min-width: 100%; }
+}
+<nav aria-label="Navigation principale">
+    <div class="logo">ETHAN LAVIGNON | BUT GEII</div>
+    <button class="menu-toggle" id="menu-btn" aria-expanded="false" aria-controls="main-menu" aria-label="Ouvrir le menu">
+        Menu
+    </button>
+    <ul class="nav-links" id="main-menu" style="list-style:none; margin:0; padding:0;">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences & SAÉ</a></li>
+        <li><a href="#activites">Activités</a></li>
+        <li><a href="#reseau">Réseau & Contact</a></li>
+    </ul>
+</nav>
+// --- MENU MOBILE ACCESSIBLE ---
+const menuBtn = document.getElementById('menu-btn');
+const mainMenu = document.getElementById('main-menu');
+menuBtn.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!expanded));
+    menuBtn.setAttribute('aria-label', expanded ? 'Ouvrir le menu' : 'Fermer le menu');
+    mainMenu.classList.toggle('is-open');
+});
 
-        .embed-container { width: 100%; display: flex; justify-content: center; align-items: center; padding: 20px; background: #111; border-radius: 10px; border: 1px solid #333; margin-top: 20px; overflow-x: auto; }
+// --- ROBOT SUIVEUR DE LIGNE CORRIGÉ (géométrie 20px + bornes [0, 480]) ---
+let robotLeft = 240;
+const LINE_MIN = 275, LINE_MAX = 325, STEP = 40;
 
-        footer { padding: 40px; background: #000; text-align: center; border-top: 1px solid #222; font-size: 0.7rem; }
-    </style>
-</head>
-<body>
-    <div id="progress-bar"></div>
-    <nav>
-        <div class="logo">ETHAN LAVIGNON | BUT GEII</div>
-        <div class="nav-links">
-            <a href="#p1">Accueil</a><a href="#p2">Moi</a><a href="#p4">Pro</a><a href="#p5">Scolarité</a>
-            <a href="#p6">Expérience</a><a href="#p7">Projets</a><a href="#p12">Skills</a><a href="#p14">Contact</a>
-        </div>
-    </nav>
+function moveRobot(dir) {
+    const robot = document.getElementById('robot');
+    const status = document.getElementById('status-robot');
+    robotLeft = dir === 'left' ? Math.max(0, robotLeft - STEP) : Math.min(480, robotLeft + STEP);
+    robot.style.left = robotLeft + 'px';
 
-    <section id="p1">
-        <h1>Ethan Lavignon</h1>
-        <p style="letter-spacing: 5px; opacity: 0.5;">BIENVENUE SUR MON PORTFOLIO PROFESSIONNEL</p>
-        <a href="#p2" class="btn-lire">Démarrer la visite →</a>
-    </section>
+    const sL_over = (robotLeft + 5 < LINE_MAX) && (robotLeft + 25 > LINE_MIN);
+    const sR_over = (robotLeft + 95 < LINE_MAX) && (robotLeft + 115 > LINE_MIN);
 
-    <section id="p2" class="bg-gray">
-        <h1>Bonjour</h1>
-        <div class="row">
-            <div class="col"><p>Je suis Ethan LAVIGNON, passionné par l'électronique et l'automatisme. Mon but est de transformer la théorie en réalisations concrètes sur le terrain.</p></div>
-            <div class="col" style="background:#222; height:200px; border-radius:10px; display:flex; align-items:center; justify-content:center;">PHOTO PROFIL ICI</div>
-        </div>
-    </section>
+    if (sL_over && !sR_over) {
+        status.textContent = "Capteur gauche sur ligne : correction moteur gauche requise";
+        status.style.color = "#ff9900";
+    } else if (sR_over && !sL_over) {
+        status.textContent = "Capteur droit sur ligne : correction moteur droit requise";
+        status.style.color = "#ff9900";
+    } else if (!sL_over && !sR_over && robotLeft >= 210 && robotLeft <= 270) {
+        status.textContent = "Trajectoire centrée : capteurs de part et d'autre de la piste";
+        status.style.color = "#27ae60";
+    } else {
+        status.textContent = "Perte de piste : recherche de ligne";
+        status.style.color = "#ff4d4d";
+    }
+}
 
-    <section id="p3">
-        <h1>À Propos</h1>
-        <div class="row">
-            <div class="col img-frame"><img src="geii.png" alt="GEII" style="max-width: 600px; height: auto;"></div>
-            <div class="col"><p>Curieux et rigoureux, j'aime comprendre le fonctionnement des systèmes complexes. Mon parcours au sein de l'IUT d'Évry m'a permis de forger une identité technique forte tournée vers l'industrie et le ferroviaire.</p></div>
-        </div>
-    </section>
+// --- CHRONOMÈTRE NUMÉRIQUE CORRIGÉ (1000 ms réel, cycle 00-59) ---
+let seconds = 0, timerObj = null, isRunning = false;
 
-    <section id="p4" class="bg-gray">
-        <h2>Objectif Professionnel</h2>
-        <div class="row" style="flex-direction: row-reverse;">
-            <div class="col img-frame"><img src="sncf.png" alt="Technicien SNCF" style="max-width: 600px; height: auto;"></div>
-            <div class="col">
-                <h3>Signalisation Électrique</h3>
-                <p>Mon but : Intégrer la SNCF en tant que Technicien Supérieur. Je souhaite garantir la sécurité des circulations via la maintenance des systèmes de sécurité.</p>
-            </div>
-        </div>
-    </section>
+function renderChrono() {
+    document.getElementById('digit-tens').textContent = Math.floor(seconds / 10);
+    document.getElementById('digit-units').textContent = seconds % 10;
+}
 
-    <section id="p5">
-        <h1>Scolarité</h1>
-        <div class="row">
-            <div class="col card"><h3>BUT GEII</h3><p>Électronique, Informatique Industrielle et Automatisme à l'IUT d'Évry.</p></div>
-            <div class="col card"><h3>Parcours</h3><p>Baccalauréat Général : Spécialités Mathématiques et Physique-Chimie. Option NSI.</p></div>
-        </div>
-    </section>
+function toggleChrono() {
+    const btn = document.getElementById('btn-stop-chrono');
+    if (!isRunning) {
+        isRunning = true;
+        btn.textContent = "Arrêter";
+        timerObj = setInterval(() => {
+            seconds = (seconds + 1) % 60;
+            renderChrono();
+        }, 1000);
+    } else {
+        clearInterval(timerObj);
+        isRunning = false;
+        btn.textContent = "Relancer";
+    }
+}
 
-    <section id="p6" class="bg-gray">
-        <h1>Expérience Terrain</h1>
-        <div class="row">
-            <div class="col img-frame"><img src="réseau.png" alt="SNCF" style="max-width: 600px; height: auto;"></div>
-            <div class="col">
-                <p><strong>Caténairiste :</strong> Stage à l'Infrapole Paris Sud Est. J'ai découvert un métier crucial pour assurer la sécurité et la fiabilité du transport ferroviaire.</p>
-                <p>Mon premier stage en 3ème chez SNCF Réseau à Melun.</p>
-                <p>Mon deuxième stage en 2nd aux travaux chez SNCF Réseau à Villeneuve-le-Roi.</p>
-            </div>
-        </div>
-    </section>
+function resetChrono() {
+    clearInterval(timerObj);
+    isRunning = false;
+    seconds = 0;
+    renderChrono();
+    document.getElementById('btn-stop-chrono').textContent = "Lancer";
+}
+<form action="https://api.web3forms.com/submit" method="POST" style="max-width:520px;">
+    <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+    <input type="checkbox" name="botcheck" style="display:none;" aria-hidden="true">
 
-    <section id="p7">
-        <h2>Projet 1 - Robot Sumo</h2>
-        <div class="row">
-            <div class="col img-frame"><img src="robotsumo.jpg" alt="Robot Sumo" style="max-width: 600px; height: auto;"></div>
-            <div class="col"><p>Conception d'un robot capable de détecter et d'éjecter un adversaire hors d'un ring. Ce projet demande une maîtrise précise des capteurs de distance et de la puissance des moteurs.</p></div>
-        </div>
-    </section>
+    <label for="contact-name">Nom ou entreprise *</label>
+    <input id="contact-name" type="text" name="name" required autocomplete="name">
 
-    <section id="p8" class="bg-gray">
-        <h2>Projet 2 - Suiveur de ligne</h2>
-        <p>Testez la logique d'évitement : si les capteurs rouges touchent la ligne noire, le système détecte une erreur.</p>
-        <div class="embed-container">
-            <div style="transform: scale(0.8);"> 
-                <div id="track" style="width: 600px; height: 300px; border: 3px solid #333; position: relative; background: #f0f0f0; margin: auto; overflow: hidden;">
-                    <div id="line" style="width: 50px; height: 100%; background: #000; position: absolute; left: 275px;"></div>
-                    <div id="robot" style="width: 120px; height: 80px; background: #0055ff; position: absolute; top: 200px; left: 240px; border-radius: 8px; transition: left 0.3s ease;">
-                        <div id="s-left" style="width: 20px; height: 20px; background: red; position: absolute; top: -10px; left: 5px; border-radius: 50%; border: 2px solid white;"></div>
-                        <div id="s-right" style="width: 20px; height: 20px; background: red; position: absolute; top: -10px; right: 5px; border-radius: 50%; border: 2px solid white;"></div>
-                    </div>
-                </div>
-                <div style="text-align:center; margin-top:20px;">
-                    <button class="btn-lire" onclick="moveRobot('left')">⬅️ Gauche</button>
-                    <button class="btn-lire" onclick="moveRobot('right')">Droite ➡️</button>
-                    <div id="status-robot" style="color:white; margin-top:10px; font-weight:bold;">Statut : Aligné</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <label for="contact-email">Adresse email *</label>
+    <input id="contact-email" type="email" name="email" required autocomplete="email">
 
-    <section id="p9">
-        <h2>Projet 3 - Chronomètre</h2>
-        <p>Développement d'un chronomètre numérique. Ce projet nécessite une logique rigoureuse pour gérer le comptage, les pauses et les remises à zéro. C'est un outil simple en apparence, mais qui demande une parfaite maîtrise de l'interface entre l'utilisateur et la machine.</p>
-        <div class="embed-container">
-            <div id="chrono-container" style="background:#000; padding:30px; border-radius:15px; text-align:center; border:2px solid #333;">
-                <div style="display:flex; gap:20px; justify-content:center;">
-                    <div id="digit-tens" style="background:#111; color:#00ff00; font-size:80px; padding:20px; border:3px solid #444; font-family:monospace;">0</div>
-                    <div id="digit-units" style="background:#111; color:#00ff00; font-size:80px; padding:20px; border:3px solid #444; font-family:monospace;">0</div>
-                </div>
-                <div style="margin-top:20px;">
-                    <button class="btn-lire" id="btn-stop-chrono" onclick="toggleChrono()">Lancer</button>
-                    <button class="btn-lire" onclick="resetChrono()" style="background:#555;">Reset</button>
-                </div>
-            </div>
-        </div>
-    </section>
+    <label for="contact-msg">Message *</label>
+    <textarea id="contact-msg" name="message" rows="4" required></textarea>
 
-    <section id="p11" class="bg-gray">
-        <h2>Projet 4 - Arduino Lab</h2>
-        <div class="row">
-            <div class="col img-frame"><img src="arduino.png" alt="Arduino" style="max-width: 600px; height: auto;"></div>
-            <div class="col"><p>L'utilisation de la plateforme Arduino est au cœur de mes projets technologiques. C'est un outil polyvalent qui demande de savoir lire un schéma, câbler des composants et coder en langage C.</p></div>
-        </div>
-    </section>
-
-    <section id="p10">
-        <h2>Projet 5 - Métronome</h2>
-        <p>Développement d'un chronomètre numérique. Ce projet nécessite une logique rigoureuse pour gérer le comptage, les pauses et les remises à zéro. C'est un outil simple en apparence, mais qui demande une parfaite maîtrise de l'interface entre l'utilisateur et la machine.</p>
-        <div class="embed-container">
-            <iframe src="https://guitarapp.com/metronome-embed.html" title="Online Metronome" style="width: 360px; height:500px; border-radius: 15px; border: none; background: white;"></iframe>
-        </div>
-    </section>
-
-    <section id="p13" class="bg-gray">
-        <h1>Soft Skills</h1>
-        <div class="row">
-            <div class="col card"><h3>Rigueur</h3><p>Ponctualité, Respect strict des procédures et de la sécurité ferroviaire.</p></div>
-            <div class="col card"><h3>Équipe</h3><p>Capacité d'intégration en brigade technique sur le terrain.</p></div>
-            <div class="col card"><h3>Autonomie</h3><p>Anglais technique, Adaptabilité, Sens des responsabilités.</p></div>
-        </div>
-    </section>
-
-    <section id="p12">
-        <h1>Hard Skills</h1>
-        <div class="row">
-            <div class="col card"><h3>Technique</h3><p>Schémas électriques, Câblage BT, Schémas, Oscilloscope, Multimètre.</p></div>
-            <div class="col card"><h3>Logiciels</h3><p>Langage C, Python, Arduino, Pack Office.</p></div>
-        </div>
-    </section>
-
-    <section id="p14" class="bg-gray">
-        <h1>Contact</h1>
-        <p>📧 ethan.lavignon91@gmail.com </p>
-        <p>📞 07 66 04 72 70</p>
-        <a href="#p1" class="btn-lire">RETOUR ACCUEIL ⬆</a>
-    </section>
-
-    <footer><p>Ethan Lavignon • Portfolio BUT GEII • 2026</p></footer>
-
-    <script>
-        // Barre de progression
-        window.onscroll = function() { 
-            var winScroll = document.body.scrollTop || document.documentElement.scrollTop; 
-            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight; 
-            var scrolled = (winScroll / height) * 100; 
-            document.getElementById("progress-bar").style.width = scrolled + "%"; 
-        };
-
-        // --- SCRIPT ROBOT SUIVEUR (P8) ---
-        let robotLeft = 240;
-        function moveRobot(dir) {
-            const robot = document.getElementById('robot');
-            const status = document.getElementById('status-robot');
-            if(dir === 'left') robotLeft -= 40;
-            else robotLeft += 40;
-            
-            robot.style.left = robotLeft + 'px';
-            
-            // Détection ligne (centre est entre 275 et 325)
-            let sLeft = robotLeft + 5;
-            let sRight = robotLeft + 95;
-            
-            if ((sRight >= 275 && sRight <= 325) || (sLeft >= 275 && sLeft <= 325)) {
-                status.innerHTML = "🚨 COLLISION LIGNE NOIRE !";
-                status.style.color = "red";
-                setTimeout(() => {
-                    robotLeft = 240;
-                    robot.style.left = '240px';
-                    status.innerHTML = "Statut : Réinitialisé";
-                    status.style.color = "white";
-                }, 1000);
-            } else {
-                status.innerHTML = "✅ Trajectoire nominale";
-                status.style.color = "#27ae60";
-            }
-        }
-
-        // --- SCRIPT CHRONO (P9) ---
-        let u = 0, t = 0, timerObj = null, isRunning = false;
-        function toggleChrono() {
-            const btn = document.getElementById('btn-stop-chrono');
-            if(!isRunning) {
-                isRunning = true;
-                btn.innerHTML = "Arrêter";
-                timerObj = setInterval(() => {
-                    u++;
-                    if(u > 9) { u = 0; t++; }
-                    if(t > 6) { t = 0; }
-                    document.getElementById('digit-units').innerHTML = u;
-                    document.getElementById('digit-tens').innerHTML = t;
-                }, 500);
-            } else {
-                clearInterval(timerObj);
-                isRunning = false;
-                btn.innerHTML = "Relancer";
-            }
-        }
-        function resetChrono() {
-            clearInterval(timerObj);
-            isRunning = false;
-            u = 0; t = 0;
-            document.getElementById('digit-units').innerHTML = 0;
-            document.getElementById('digit-tens').innerHTML = 0;
-            document.getElementById('btn-stop-chrono').innerHTML = "Lancer";
-        }
-    </script>
-</body>
-</html>
+    <p style="font-size:0.75rem; color:#cccccc;">
+        Les données saisies (nom, email, message) sont utilisées uniquement par Ethan Lavignon
+        pour répondre à votre prise de contact (intérêt légitime, art. 6.1.f RGPD) et
+        conservées au maximum 3 ans après le dernier échange. Vous disposez d'un droit
+        d'accès, d'opposition et d'effacement sur simple demande.
+    </p>
+    <button type="submit" class="btn-lire">Envoyer le message</button>
+</form>
