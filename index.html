@@ -116,7 +116,26 @@
             text-transform: uppercase;
             cursor: pointer;
         }
+        .flowchart {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
 
+        .flow-step {
+          flex: 1 1 0;
+          min-width: 0;
+          padding: 16px;
+          border-radius: 10px;
+          text-align: center;
+        }
+
+        .flow-arrow {
+          flex: 0 0 auto;
+          font-size: 1.25rem;
+          line-height: 1;
+        }
         /* --- SECTIONS & CONTENEUR --- */
         section {
             padding: 88px 6% 72px;
