@@ -1135,46 +1135,47 @@
                 </article>
 
                 <!-- RÉALISATION 2 : SUIVEUR DE LIGNE -->
-                <article class="case-study">
-                    <div class="sim-box">
-                        <div class="track-area" id="track">
-                            <div id="line" style="width: 50px; height: 100%; background: #1a202c; position: absolute; left: 275px;"></div>
-                            <div id="robot" style="width: 120px; height: 80px; background: #002e63; position: absolute; top: 125px; left: 240px; border-radius: 8px; transition: left 0.25s ease;">
-                                <div id="s-left" style="width: 20px; height: 20px; background: #c23600; position: absolute; top: -10px; left: 5px; border-radius: 50%; border: 2px solid #ffffff;"></div>
-                                <div id="s-right" style="width: 20px; height: 20px; background: #c23600; position: absolute; top: -10px; right: 5px; border-radius: 50%; border: 2px solid #ffffff;"></div>
-                            </div>
-                        </div>
-                        <div class="cta-group" style="margin-top: 14px;">
-                            <button type="button" class="btn btn-primary" onclick="moveRobot('left')">Gauche</button>
-                            <button type="button" class="btn btn-primary" onclick="moveRobot('right')">Droite</button>
-                        </div>
-                        <div id="status-robot" class="status-pill" aria-live="polite" style="color: #1e7e34;">
-                            Trajectoire centrée : capteurs de part et d'autre de la piste
-                        </div>
-                    </div>
-                    <div>
-                        <span class="meta-tag">SAÉ / TP • Réutilisation matérielle &amp; Logique</span>
-                        <h3>Robot suiveur de ligne (châssis Sumo reprogrammé)</h3>
-                        <div class="case-grid">
-                            <div class="case-block">
-                                <strong>Contexte</strong>
-                                Réutilisation de la plateforme mobile du Robot Sumo pour une nouvelle application de guidage sur piste.
-                            </div>
-                            <div class="case-block">
-                                <strong>Problème</strong>
-                                Adapter le comportement du robot pour suivre une ligne noire au sol en évitant les sorties de piste.
-                            </div>
-                            <div class="case-block">
-                                <strong>Démarche &amp; Solution</strong>
-                                Conservation du matériel existant et modification complète de la logique de commande embarquée (ainsi que modélisation interactive ci-contre).
-                            </div>
-                            <div class="case-block result">
-                                <strong>Résultat</strong>
-                                Adaptation logicielle validée sur le même châssis matériel et illustrée par le démonstrateur interactif.
-                            </div>
-                        </div>
-                    </div>
-                </article>
+<article class="case-study">
+    <div class="sim-box">
+        <div class="track-area" id="track" style="width: 100%; max-width: 420px; height: 190px;">
+            <div id="line" style="width: 46px; height: 100%; background: #1a202c; position: absolute; left: 50%; transform: translateX(-50%);"></div>
+            <div id="robot" style="width: 110px; height: 70px; background: #002e63; position: absolute; top: 96px; left: 155px; border-radius: 8px; transition: left 0.25s ease;">
+                <div id="s-left" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; left: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
+                <div id="s-right" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; right: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
+            </div>
+        </div>
+        <div class="cta-group" style="margin-top: 14px; justify-content: center;">
+            <button type="button" class="btn btn-primary" onclick="moveRobot('left')">Gauche</button>
+            <button type="button" class="btn btn-outline" onclick="resetRobot()">Centrer</button>
+            <button type="button" class="btn btn-primary" onclick="moveRobot('right')">Droite</button>
+        </div>
+        <div id="status-robot" class="status-pill" aria-live="polite" style="color: #1e7e34;">
+            Trajectoire centrée : ligne entre les capteurs gauche et droit
+        </div>
+    </div>
+    <div>
+        <span class="meta-tag">SAÉ / TP • Réutilisation matérielle &amp; Logique</span>
+        <h3>Robot suiveur de ligne (châssis Sumo reprogrammé)</h3>
+        <div class="case-grid">
+            <div class="case-block">
+                <strong>Contexte</strong>
+                Réutilisation de la plateforme mobile du Robot Sumo pour une nouvelle application de guidage sur piste.
+            </div>
+            <div class="case-block">
+                <strong>Problème</strong>
+                Adapter le comportement du robot pour suivre une ligne noire au sol en évitant les sorties de piste.
+            </div>
+            <div class="case-block">
+                <strong>Démarche &amp; Solution</strong>
+                Conservation du matériel existant et modification complète de la logique de commande embarquée (ainsi que modélisation interactive ci-contre).
+            </div>
+            <div class="case-block result">
+                <strong>Résultat</strong>
+                Adaptation logicielle validée sur le même châssis matériel et illustrée par le démonstrateur interactif.
+            </div>
+        </div>
+    </div>
+</article>
 
                 <!-- RÉALISATION 3 : PROJET TUTORÉ COMPTEUR / CHRONOMÈTRE -->
                 <article class="case-study">
@@ -1388,39 +1389,76 @@
         window.addEventListener('load', updateFlowArrows);
         window.addEventListener('resize', updateFlowArrows);
 
-        // --- ROBOT SUIVEUR DE LIGNE CORRIGÉ (capteurs 20 px + bornes [0, 480]) ---
-        let robotLeft = 240;
-        const LINE_MIN = 275;
-        const LINE_MAX = 325;
-        const STEP = 40;
+        // --- ROBOT SUIVEUR DE LIGNE ADAPTATIF ---
+const ROBOT_W = 110;
+const LINE_W = 46;
+const STEP = 28;
+let robotLeft = null;
 
-        function moveRobot(dir) {
-            const robot = document.getElementById('robot');
-            const status = document.getElementById('status-robot');
+function getCenteredLeft() {
+    const track = document.getElementById('track');
+    return Math.max(0, Math.round((track.clientWidth - ROBOT_W) / 2));
+}
 
-            robotLeft = dir === 'left'
-                ? Math.max(0, robotLeft - STEP)
-                : Math.min(480, robotLeft + STEP);
+function updateRobotVisual() {
+    const track = document.getElementById('track');
+    const robot = document.getElementById('robot');
+    const status = document.getElementById('status-robot');
+    if (!track || !robot || !status) return;
 
-            robot.style.left = robotLeft + 'px';
+    const maxLeft = Math.max(0, track.clientWidth - ROBOT_W);
+    if (robotLeft === null) {
+        robotLeft = getCenteredLeft();
+    } else {
+        robotLeft = Math.max(0, Math.min(maxLeft, robotLeft));
+    }
 
-            const sLeftOverlap = (robotLeft + 5 < LINE_MAX) && (robotLeft + 25 > LINE_MIN);
-            const sRightOverlap = (robotLeft + 95 < LINE_MAX) && (robotLeft + 115 > LINE_MIN);
+    robot.style.left = robotLeft + 'px';
 
-            if (sLeftOverlap && !sRightOverlap) {
-                status.textContent = 'Capteur gauche sur ligne : correction moteur gauche requise';
-                status.style.color = '#9a3412';
-            } else if (sRightOverlap && !sLeftOverlap) {
-                status.textContent = 'Capteur droit sur ligne : correction moteur droit requise';
-                status.style.color = '#9a3412';
-            } else if (!sLeftOverlap && !sRightOverlap && robotLeft >= 210 && robotLeft <= 270) {
-                status.textContent = "Trajectoire centrée : capteurs de part et d'autre de la piste";
-                status.style.color = '#1e7e34';
-            } else {
-                status.textContent = 'Perte de piste : recherche de ligne';
-                status.style.color = '#b91c1c';
-            }
-        }
+    const lineCenter = track.clientWidth / 2;
+    const lineMin = lineCenter - LINE_W / 2;
+    const lineMax = lineCenter + LINE_W / 2;
+
+    const sLeftMin = robotLeft + 6;
+    const sLeftMax = sLeftMin + 18;
+    const sRightMax = robotLeft + ROBOT_W - 6;
+    const sRightMin = sRightMax - 18;
+
+    const leftOnLine = sLeftMax > lineMin && sLeftMin < lineMax;
+    const rightOnLine = sRightMax > lineMin && sRightMin < lineMax;
+    const lineBetweenSensors = lineCenter >= sLeftMax && lineCenter <= sRightMin;
+
+    if (leftOnLine && !rightOnLine) {
+        status.textContent = 'Capteur gauche sur la ligne : correction vers la gauche';
+        status.style.color = '#9a3412';
+    } else if (rightOnLine && !leftOnLine) {
+        status.textContent = 'Capteur droit sur la ligne : correction vers la droite';
+        status.style.color = '#9a3412';
+    } else if (lineBetweenSensors && !leftOnLine && !rightOnLine) {
+        status.textContent = 'Trajectoire centrée : ligne entre les capteurs gauche et droit';
+        status.style.color = '#1e7e34';
+    } else {
+        status.textContent = 'Perte de piste : recherche de ligne';
+        status.style.color = '#b91c1c';
+    }
+}
+
+function moveRobot(dir) {
+    if (robotLeft === null) robotLeft = getCenteredLeft();
+    robotLeft += dir === 'left' ? -STEP : STEP;
+    updateRobotVisual();
+}
+
+function resetRobot() {
+    robotLeft = getCenteredLeft();
+    updateRobotVisual();
+}
+
+window.addEventListener('load', () => {
+    robotLeft = getCenteredLeft();
+    updateRobotVisual();
+});
+window.addEventListener('resize', updateRobotVisual);
 
         // --- CHRONOMÈTRE NUMÉRIQUE CORRIGÉ (1000 ms, cycle 00-59) ---
         let seconds = 0;
