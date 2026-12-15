@@ -91,7 +91,7 @@
         .nav-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: 16px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -100,7 +100,7 @@
         .nav-links a {
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             font-weight: 700;
@@ -254,7 +254,7 @@
             color: #ffffff;
         }
 
-        /* --- HERO + SOMMAIRE EN 6 BOUTONS --- */
+        /* --- HERO + SOMMAIRE EN 7 BOUTONS --- */
         .hero {
             background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
         }
@@ -313,7 +313,7 @@
         .summary-menu {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 8px;
         }
 
         .summary-btn {
@@ -324,10 +324,10 @@
             color: var(--blue);
             border: 1.5px solid var(--blue);
             border-radius: 8px;
-            padding: 11px 16px;
+            padding: 10px 15px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
 
@@ -745,7 +745,7 @@
             font-size: 0.82rem;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 980px) {
             .menu-toggle {
                 display: inline-block;
             }
@@ -793,6 +793,7 @@
                 <li><a href="#parcours">Parcours</a></li>
                 <li><a href="#experiences">Expériences</a></li>
                 <li><a href="#competences">Compétences</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
                 <li><a href="#activites">Activités</a></li>
                 <li><a href="#reseau">Réseau</a></li>
             </ul>
@@ -800,16 +801,16 @@
     </header>
 
     <main>
-        <!-- HERO + SOMMAIRE EN 6 BOUTONS (PLEIN ÉCRAN) -->
+        <!-- HERO + SOMMAIRE EN 7 BOUTONS (PLEIN ÉCRAN) -->
         <section id="accueil" class="hero" aria-label="Présentation générale et sommaire">
             <div class="container hero-grid">
                 <div>
                     <span class="hero-badge">IUT d'Évry Val d'Essonne • 2e année BUT GEII (Parcours AII)</span>
-                    <h1>Génie éléctonicien et infomaticien industriel </h1>
+                    <h1>Génie électronicien et informaticien industriel</h1>
                     <p class="lead" style="margin-bottom: 24px;">
                     </p>
                     <div class="cta-group">
-                        <a href="#competences" class="btn btn-primary">Voir mes compétences &amp; réalisations</a>
+                        <a href="#realisations" class="btn btn-primary">Voir mes réalisations &amp; TP</a>
                         <a href="#reseau" class="btn btn-outline">Me contacter</a>
                     </div>
                     <div class="hero-proofs">
@@ -819,7 +820,7 @@
                     </div>
                 </div>
 
-                <div class="summary-box" role="navigation" aria-label="Sommaire rapide des 6 rubriques">
+                <div class="summary-box" role="navigation" aria-label="Sommaire rapide des 7 rubriques">
                     <p class="summary-title">Sommaire</p>
                     <div class="summary-menu">
                         <a href="#apropos" class="summary-btn">
@@ -838,12 +839,16 @@
                             <span><span class="summary-num">4.</span> Les compétences que j'ai acquises</span>
                             <span aria-hidden="true">→</span>
                         </a>
+                        <a href="#realisations" class="summary-btn">
+                            <span><span class="summary-num">5.</span> Réalisations &amp; Travaux pratiques</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                         <a href="#activites" class="summary-btn">
-                            <span><span class="summary-num">5.</span> Mes activités et centres d'intérêt</span>
+                            <span><span class="summary-num">6.</span> Mes activités et centres d'intérêt</span>
                             <span aria-hidden="true">→</span>
                         </a>
                         <a href="#reseau" class="summary-btn">
-                            <span><span class="summary-num">6.</span> Réseau &amp; Contact</span>
+                            <span><span class="summary-num">7.</span> Réseau &amp; Contact</span>
                             <span aria-hidden="true">→</span>
                         </a>
                     </div>
@@ -871,7 +876,7 @@
                                 Étudiant en <strong>2e année de BUT GEII (parcours Automatisme et Informatique Industrielle)</strong> à l'IUT d'Évry, je suis passionné par l'électronique et l'automatisme. Curieux et rigoureux, j'aime comprendre le fonctionnement concret des systèmes complexes sur le terrain.
                             </p>
                             <p style="margin-bottom: 0;">
-                                <strong>Cap professionnel :</strong> mon stage de 2e année étant déjà validé, ce portfolio présente l'évolution de mes compétences en vue de la 3e année..
+                                <strong>Cap professionnel :</strong> mon stage de 2e année étant déjà validé, ce portfolio présente l'évolution de mes compétences en vue de la 3e année.
                             </p>
                         </div>
                     </div>
@@ -994,7 +999,7 @@
                 <div class="grid-2">
                     <article class="card card-accent">
                         <div class="card-icon">01</div>
-                        <span class="meta-tag">Stage de 3e • 1 semaine • Melun         (Infrapole Paris Sud-Est)</span>
+                        <span class="meta-tag">Stage de 3e • 1 semaine • Melun (Infrapole Paris Sud-Est)</span>
                         <h3>Stage Caténairiste — SNCF Réseau</h3>
                         <ul>
                             <li>Immersion d'une semaine à l'Infrapole Paris Sud-Est à Melun pour découvrir le métier de caténairiste, essentiel à la sécurité et à la fiabilité des circulations ferroviaires.</li>
@@ -1006,20 +1011,20 @@
                         <span class="meta-tag">Stage de Seconde • 2 semaines • Villeneuve-Saint-Georges</span>
                         <h3>Stage Travaux — SNCF Réseau</h3>
                         <ul>
-                            <li>Deuxième immersion de deux semaines au sein des équipes travaux de SNCF Réseau à Villeneuve-Saint-Georges</li>
+                            <li>Deuxième immersion de deux semaines au sein des équipes travaux de SNCF Réseau à Villeneuve-Saint-Georges.</li>
                         </ul>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 4. LES COMPÉTENCES QUE J'AI ACQUISES (PLEIN ÉCRAN + DÉFILEMENT NATUREL) -->
+        <!-- 4. LES COMPÉTENCES QUE J'AI ACQUISES (PLEIN ÉCRAN) -->
         <section id="competences" class="bg-alt">
             <div class="container">
-                <span class="eyebrow">Compétences BUT GEII (AII) &amp; Travaux techniques</span>
+                <span class="eyebrow">Référentiel BUT GEII (AII) &amp; Savoir-faire</span>
                 <h2>4. Les compétences que j'ai acquises</h2>
                 <p class="lead">
-                    Structuration selon le référentiel national BUT GEII (Concevoir, Vérifier, Maintenir, Installer/Intégrer) appuyée par mes réalisations en cours et en SAÉ.
+                    Structuration selon le référentiel national BUT GEII (Concevoir, Vérifier, Maintenir, Installer/Intégrer) en lien avec les exigences de la maintenance ferroviaire.
                 </p>
 
                 <div class="table-wrap">
@@ -1092,8 +1097,17 @@
                         </p>
                     </article>
                 </div>
+            </div>
+        </section>
 
-                <h3 style="margin-top: 38px;">Réalisations &amp; Travaux pratiques (SAÉ / TP)</h3>
+        <!-- 5. RÉALISATIONS & TRAVAUX PRATIQUES (NOUVELLE SECTION DÉDIÉE) -->
+        <section id="realisations">
+            <div class="container">
+                <span class="eyebrow">Mise en pratique • SAÉ, Projets tutorés &amp; TP</span>
+                <h2>5. Réalisations &amp; Travaux pratiques</h2>
+                <p class="lead">
+                    Études de cas concrètes et démonstrateurs interactifs illustrant mes réalisations matérielles et logicielles à l'IUT d'Évry.
+                </p>
 
                 <!-- RÉALISATION 1 : ROBOT SUMO -->
                 <article class="case-study">
@@ -1125,47 +1139,47 @@
                 </article>
 
                 <!-- RÉALISATION 2 : SUIVEUR DE LIGNE -->
-<article class="case-study">
-    <div class="sim-box">
-        <div class="track-area" id="track" style="width: 100%; max-width: 420px; height: 190px;">
-            <div id="line" style="width: 46px; height: 100%; background: #1a202c; position: absolute; left: 50%; transform: translateX(-50%);"></div>
-            <div id="robot" style="width: 110px; height: 70px; background: #002e63; position: absolute; top: 96px; left: 155px; border-radius: 8px; transition: left 0.25s ease;">
-                <div id="s-left" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; left: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
-                <div id="s-right" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; right: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
-            </div>
-        </div>
-        <div class="cta-group" style="margin-top: 14px; justify-content: center;">
-            <button type="button" class="btn btn-primary" onclick="moveRobot('left')">Gauche</button>
-            <button type="button" class="btn btn-outline" onclick="resetRobot()">Centrer</button>
-            <button type="button" class="btn btn-primary" onclick="moveRobot('right')">Droite</button>
-        </div>
-        <div id="status-robot" class="status-pill" aria-live="polite" style="color: #1e7e34;">
-            Trajectoire centrée : ligne entre les capteurs gauche et droit
-        </div>
-    </div>
-    <div>
-        <span class="meta-tag">SAÉ / TP • Réutilisation matérielle &amp; Logique</span>
-        <h3>Robot suiveur de ligne (châssis Sumo reprogrammé)</h3>
-        <div class="case-grid">
-            <div class="case-block">
-                <strong>Contexte</strong>
-                Réutilisation de la plateforme mobile du Robot Sumo pour une nouvelle application de guidage sur piste.
-            </div>
-            <div class="case-block">
-                <strong>Problème</strong>
-                Adapter le comportement du robot pour suivre une ligne noire au sol en évitant les sorties de piste.
-            </div>
-            <div class="case-block">
-                <strong>Démarche &amp; Solution</strong>
-                Conservation du matériel existant et modification complète de la logique de commande embarquée (ainsi que modélisation interactive ci-contre).
-            </div>
-            <div class="case-block result">
-                <strong>Résultat</strong>
-                Adaptation logicielle validée sur le même châssis matériel et illustrée par le démonstrateur interactif.
-            </div>
-        </div>
-    </div>
-</article>
+                <article class="case-study">
+                    <div class="sim-box">
+                        <div class="track-area" id="track" style="width: 100%; max-width: 420px; height: 190px;">
+                            <div id="line" style="width: 46px; height: 100%; background: #1a202c; position: absolute; left: 50%; transform: translateX(-50%);"></div>
+                            <div id="robot" style="width: 110px; height: 70px; background: #002e63; position: absolute; top: 96px; left: 155px; border-radius: 8px; transition: left 0.25s ease;">
+                                <div id="s-left" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; left: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
+                                <div id="s-right" style="width: 18px; height: 18px; background: #c23600; position: absolute; top: -9px; right: 6px; border-radius: 50%; border: 2px solid #ffffff;"></div>
+                            </div>
+                        </div>
+                        <div class="cta-group" style="margin-top: 14px; justify-content: center;">
+                            <button type="button" class="btn btn-primary" onclick="moveRobot('left')">Gauche</button>
+                            <button type="button" class="btn btn-outline" onclick="resetRobot()">Centrer</button>
+                            <button type="button" class="btn btn-primary" onclick="moveRobot('right')">Droite</button>
+                        </div>
+                        <div id="status-robot" class="status-pill" aria-live="polite" style="color: #1e7e34;">
+                            Trajectoire centrée : ligne entre les capteurs gauche et droit
+                        </div>
+                    </div>
+                    <div>
+                        <span class="meta-tag">SAÉ / TP • Réutilisation matérielle &amp; Logique</span>
+                        <h3>Robot suiveur de ligne (châssis Sumo reprogrammé)</h3>
+                        <div class="case-grid">
+                            <div class="case-block">
+                                <strong>Contexte</strong>
+                                Réutilisation de la plateforme mobile du Robot Sumo pour une nouvelle application de guidage sur piste.
+                            </div>
+                            <div class="case-block">
+                                <strong>Problème</strong>
+                                Adapter le comportement du robot pour suivre une ligne noire au sol en évitant les sorties de piste.
+                            </div>
+                            <div class="case-block">
+                                <strong>Démarche &amp; Solution</strong>
+                                Conservation du matériel existant et modification complète de la logique de commande embarquée (ainsi que modélisation interactive ci-contre).
+                            </div>
+                            <div class="case-block result">
+                                <strong>Résultat</strong>
+                                Adaptation logicielle validée sur le même châssis matériel et illustrée par le démonstrateur interactif.
+                            </div>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- RÉALISATION 3 : PROJET TUTORÉ COMPTEUR / CHRONOMÈTRE -->
                 <article class="case-study">
@@ -1236,11 +1250,11 @@
             </div>
         </section>
 
-        <!-- 5. MES ACTIVITÉS ET CENTRES D'INTÉRÊT (PLEIN ÉCRAN) -->
-        <section id="activites">
+        <!-- 6. MES ACTIVITÉS ET CENTRES D'INTÉRÊT (PLEIN ÉCRAN) -->
+        <section id="activites" class="bg-alt">
             <div class="container">
                 <span class="eyebrow">Équilibre personnel</span>
-                <h2>5. Mes activités et centres d'intérêt</h2>
+                <h2>6. Mes activités et centres d'intérêt</h2>
                 <p class="lead">
                     Activités pratiquées en dehors des cours.
                 </p>
@@ -1264,11 +1278,11 @@
             </div>
         </section>
 
-        <!-- 6. RÉSEAU & CONTACT (PLEIN ÉCRAN) -->
-        <section id="reseau" class="bg-alt">
+        <!-- 7. RÉSEAU & CONTACT (PLEIN ÉCRAN) -->
+        <section id="reseau">
             <div class="container">
                 <span class="eyebrow">Échanger</span>
-                <h2>6. Réseau &amp; Contact</h2>
+                <h2>7. Réseau &amp; Contact</h2>
                 <p class="lead">
                     Accès à mes profils professionnels, à mon CV et formulaire de contact direct.
                 </p>
@@ -1379,75 +1393,75 @@
         window.addEventListener('resize', updateFlowArrows);
 
         // --- ROBOT SUIVEUR DE LIGNE ADAPTATIF ---
-const ROBOT_W = 110;
-const LINE_W = 46;
-const STEP = 28;
-let robotLeft = null;
+        const ROBOT_W = 110;
+        const LINE_W = 46;
+        const STEP = 28;
+        let robotLeft = null;
 
-function getCenteredLeft() {
-    const track = document.getElementById('track');
-    return Math.max(0, Math.round((track.clientWidth - ROBOT_W) / 2));
-}
+        function getCenteredLeft() {
+            const track = document.getElementById('track');
+            return Math.max(0, Math.round((track.clientWidth - ROBOT_W) / 2));
+        }
 
-function updateRobotVisual() {
-    const track = document.getElementById('track');
-    const robot = document.getElementById('robot');
-    const status = document.getElementById('status-robot');
-    if (!track || !robot || !status) return;
+        function updateRobotVisual() {
+            const track = document.getElementById('track');
+            const robot = document.getElementById('robot');
+            const status = document.getElementById('status-robot');
+            if (!track || !robot || !status) return;
 
-    const maxLeft = Math.max(0, track.clientWidth - ROBOT_W);
-    if (robotLeft === null) {
-        robotLeft = getCenteredLeft();
-    } else {
-        robotLeft = Math.max(0, Math.min(maxLeft, robotLeft));
-    }
+            const maxLeft = Math.max(0, track.clientWidth - ROBOT_W);
+            if (robotLeft === null) {
+                robotLeft = getCenteredLeft();
+            } else {
+                robotLeft = Math.max(0, Math.min(maxLeft, robotLeft));
+            }
 
-    robot.style.left = robotLeft + 'px';
+            robot.style.left = robotLeft + 'px';
 
-    const lineCenter = track.clientWidth / 2;
-    const lineMin = lineCenter - LINE_W / 2;
-    const lineMax = lineCenter + LINE_W / 2;
+            const lineCenter = track.clientWidth / 2;
+            const lineMin = lineCenter - LINE_W / 2;
+            const lineMax = lineCenter + LINE_W / 2;
 
-    const sLeftMin = robotLeft + 6;
-    const sLeftMax = sLeftMin + 18;
-    const sRightMax = robotLeft + ROBOT_W - 6;
-    const sRightMin = sRightMax - 18;
+            const sLeftMin = robotLeft + 6;
+            const sLeftMax = sLeftMin + 18;
+            const sRightMax = robotLeft + ROBOT_W - 6;
+            const sRightMin = sRightMax - 18;
 
-    const leftOnLine = sLeftMax > lineMin && sLeftMin < lineMax;
-    const rightOnLine = sRightMax > lineMin && sRightMin < lineMax;
-    const lineBetweenSensors = lineCenter >= sLeftMax && lineCenter <= sRightMin;
+            const leftOnLine = sLeftMax > lineMin && sLeftMin < lineMax;
+            const rightOnLine = sRightMax > lineMin && sRightMin < lineMax;
+            const lineBetweenSensors = lineCenter >= sLeftMax && lineCenter <= sRightMin;
 
-    if (leftOnLine && !rightOnLine) {
-        status.textContent = 'Capteur gauche sur la ligne : correction vers la gauche';
-        status.style.color = '#9a3412';
-    } else if (rightOnLine && !leftOnLine) {
-        status.textContent = 'Capteur droit sur la ligne : correction vers la droite';
-        status.style.color = '#9a3412';
-    } else if (lineBetweenSensors && !leftOnLine && !rightOnLine) {
-        status.textContent = 'Trajectoire centrée : ligne entre les capteurs gauche et droit';
-        status.style.color = '#1e7e34';
-    } else {
-        status.textContent = 'Perte de piste : recherche de ligne';
-        status.style.color = '#b91c1c';
-    }
-}
+            if (leftOnLine && !rightOnLine) {
+                status.textContent = 'Capteur gauche sur la ligne : correction vers la gauche';
+                status.style.color = '#9a3412';
+            } else if (rightOnLine && !leftOnLine) {
+                status.textContent = 'Capteur droit sur la ligne : correction vers la droite';
+                status.style.color = '#9a3412';
+            } else if (lineBetweenSensors && !leftOnLine && !rightOnLine) {
+                status.textContent = 'Trajectoire centrée : ligne entre les capteurs gauche et droit';
+                status.style.color = '#1e7e34';
+            } else {
+                status.textContent = 'Perte de piste : recherche de ligne';
+                status.style.color = '#b91c1c';
+            }
+        }
 
-function moveRobot(dir) {
-    if (robotLeft === null) robotLeft = getCenteredLeft();
-    robotLeft += dir === 'left' ? -STEP : STEP;
-    updateRobotVisual();
-}
+        function moveRobot(dir) {
+            if (robotLeft === null) robotLeft = getCenteredLeft();
+            robotLeft += dir === 'left' ? -STEP : STEP;
+            updateRobotVisual();
+        }
 
-function resetRobot() {
-    robotLeft = getCenteredLeft();
-    updateRobotVisual();
-}
+        function resetRobot() {
+            robotLeft = getCenteredLeft();
+            updateRobotVisual();
+        }
 
-window.addEventListener('load', () => {
-    robotLeft = getCenteredLeft();
-    updateRobotVisual();
-});
-window.addEventListener('resize', updateRobotVisual);
+        window.addEventListener('load', () => {
+            robotLeft = getCenteredLeft();
+            updateRobotVisual();
+        });
+        window.addEventListener('resize', updateRobotVisual);
 
         // --- CHRONOMÈTRE NUMÉRIQUE CORRIGÉ (1000 ms, cycle 00-59) ---
         let seconds = 0;
